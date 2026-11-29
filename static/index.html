@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UI Roast</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-tag">🔥 UI ROAST</div>
+    <h1>Drop your UI.<br>We'll destroy it.</h1>
+    <p>Upload a screenshot. Pick your pain level. Get roasted in Pashto & Urdu.</p>
+  </header>
+
+  <main class="main">
+
+    <div class="upload-zone">
+      <label id="drop" class="drop" for="file">
+        <input id="file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+        <div id="dropInner" class="drop-inner">
+          <span class="drop-icon">📁</span>
+          <span id="dropText">Drop screenshot here or click to pick</span>
+        </div>
+      </label>
+      <div id="previewWrap" class="preview-wrap" hidden>
+        <img id="preview" alt="Preview">
+        <button class="change-btn" id="changeBtn">✕ Change</button>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="level-group">
+        <span class="level-label">HEAT LEVEL</span>
+        <div class="levels">
+          <button class="level-btn active" data-level="Mild">😏 Mild</button>
+          <button class="level-btn" data-level="Medium">😤 Medium</button>
+          <button class="level-btn" data-level="Savage">💀 Savage</button>
+        </div>
+      </div>
+      <button id="go" class="btn" disabled>ROAST IT</button>
+      <p id="status" role="status"></p>
+    </div>
+
+    <section id="results" class="results" aria-live="polite">
+      <p class="empty">No roast yet. Upload a design and pick your heat level.</p>
+    </section>
+
+  </main>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>

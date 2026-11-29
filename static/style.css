@@ -1,0 +1,282 @@
+:root {
+  --paper: #f5f5f0;
+  --ink: #000000;
+  --yellow: #ffe600;
+  --pink: #ff4fa3;
+  --blue: #3d5afe;
+  --red: #ff3b30;
+  --green: #00c853;
+  --shadow: 5px 5px 0 var(--ink);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Archivo", Arial, sans-serif;
+  font-weight: 500;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+/* ── HERO ── */
+.hero {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 18px 4vw 16px;
+  border-bottom: 4px solid var(--yellow);
+}
+
+.hero-tag {
+  display: inline-block;
+  background: var(--yellow);
+  color: var(--ink);
+  font-family: "Archivo Black", Impact, sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  padding: 2px 8px;
+  margin-bottom: 8px;
+  border: 2px solid var(--yellow);
+}
+
+.hero h1 {
+  font-family: "Archivo Black", Impact, sans-serif;
+  font-size: clamp(1.3rem, 2.5vw, 2rem);
+  line-height: 1.1;
+  margin-bottom: 6px;
+  letter-spacing: -0.02em;
+}
+
+.hero p {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #ccc;
+  max-width: 50ch;
+}
+
+/* ── MAIN ── */
+.main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 20px 4vw 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ── UPLOAD ── */
+.upload-zone {
+  border: 4px solid var(--ink);
+  box-shadow: var(--shadow);
+  background: var(--paper);
+}
+
+.drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 120px;
+  background: var(--pink);
+  border: 4px dashed var(--ink);
+  cursor: pointer;
+  overflow: hidden;
+  position: relative;
+}
+
+.drop-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 24px;
+  pointer-events: none;
+}
+
+.drop-icon { font-size: 2rem; }
+
+#dropText {
+  font-family: "Archivo Black", Impact, sans-serif;
+  font-size: 1rem;
+  text-align: center;
+}
+
+.drop.over { background: var(--blue); color: var(--paper); }
+.drop.has-file { background: var(--paper); }
+
+#preview {
+  width: 100%;
+  max-height: 180px;
+  object-fit: contain;
+  display: block;
+}
+
+.preview-wrap {
+  position: relative;
+  width: 100%;
+  border-top: 4px solid var(--ink);
+}
+
+.change-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-family: "Archivo Black", Impact, sans-serif;
+  font-size: 0.7rem;
+  padding: 4px 10px;
+  background: var(--ink);
+  color: var(--paper);
+  border: 2px solid var(--paper);
+  cursor: pointer;
+  z-index: 1;
+}
+
+.change-btn:hover { background: var(--red); }
+
+/* ── CONTROLS ── */
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.level-label {
+  font-family: "Archivo Black", Impact, sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.levels {
+  display: flex;
+  gap: 8px;
+}
+
+.level-btn {
+  flex: 1;
+  padding: 10px 8px;
+  font-family: "Archivo Black", Impact, sans-serif;
+  font-size: 0.85rem;
+  background: var(--paper);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  cursor: pointer;
+  transition: transform 0.08s, box-shadow 0.08s;
+}
+
+.level-btn:hover:not(.active) {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.level-btn.active[data-level="Mild"]   { background: var(--yellow); }
+.level-btn.active[data-level="Medium"] { background: var(--pink); }
+.level-btn.active[data-level="Savage"] { background: var(--red); color: var(--paper); }
+
+.btn {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  font-family: "Archivo Black", Impact, sans-serif;
+  font-size: 1.3rem;
+  letter-spacing: 0.04em;
+  background: var(--yellow);
+  color: var(--ink);
+  border: 4px solid var(--ink);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: transform 0.08s, box-shadow 0.08s;
+}
+
+.btn:hover:not(:disabled) { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
+.btn:active:not(:disabled) { transform: translate(5px, 5px); box-shadow: 0 0 0 var(--ink); }
+.btn:disabled { background: #ddd; color: #888; cursor: not-allowed; box-shadow: 3px 3px 0 #aaa; }
+
+#status { font-weight: 700; font-size: 0.9rem; min-height: 1.4em; }
+#status.error { color: var(--red); }
+
+/* ── RESULTS ── */
+.empty {
+  border: 4px solid var(--ink);
+  padding: 20px;
+  font-weight: 700;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+
+.card {
+  border: 4px solid var(--ink);
+  box-shadow: var(--shadow);
+  background: var(--paper);
+}
+
+.card-head {
+  font-family: "Archivo Black", Impact, sans-serif;
+  font-size: 1.2rem;
+  padding: 10px 16px;
+  border-bottom: 4px solid var(--ink);
+  background: var(--yellow);
+}
+
+.card[data-level="Medium"] .card-head { background: var(--pink); }
+.card[data-level="Savage"] .card-head  { background: var(--red); color: var(--paper); }
+
+.lang { padding: 14px 16px; border-bottom: 2px solid var(--ink); }
+.lang:last-of-type { border-bottom: none; }
+
+.lang-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.lang-name {
+  font-family: "Archivo Black", Impact, sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+}
+
+.say {
+  font-family: "Archivo", Arial, sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  padding: 6px 12px;
+  background: var(--blue);
+  color: var(--paper);
+  border: 3px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  cursor: pointer;
+}
+
+.say:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
+.say[disabled] { opacity: 0.5; cursor: wait; }
+
+.roast-text {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.en {
+  padding: 12px 16px;
+  font-size: 0.85rem;
+  font-style: italic;
+  background: var(--ink);
+  color: #ccc;
+}
+
+:focus-visible { outline: 4px solid var(--blue); outline-offset: 2px; }
+
+@media (max-width: 600px) {
+  .levels { flex-direction: column; }
+  .hero h1 { font-size: 2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
