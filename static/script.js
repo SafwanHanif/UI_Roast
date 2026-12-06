@@ -127,17 +127,15 @@ async function speak(btn) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ text: btn.dataset.text, lang: btn.dataset.lang }),
     });
-    if (!res.ok) throw new Error("TTS failed");
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.detail || `TTS error ${res.status}`);
+    }
     const blob = await res.blob();
     currentAudio = new Audio(URL.createObjectURL(blob));
     await currentAudio.play();
   } catch (err) {
-    // Fallback to the browser voice if the Google voice fails
-    const u = new SpeechSynthesisUtterance(btn.dataset.text);
-    u.lang = btn.dataset.lang === "ps" ? "ps-AF" : "ur-PK";
-    speechSynthesis.cancel();
-    speechSynthesis.speak(u);
-    setStatus("Google voice failed. Using the browser voice instead.", true);
+    setStatus(err.message, true);
   } finally {
     btn.disabled = false;
     btn.textContent = label;

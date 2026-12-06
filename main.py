@@ -86,7 +86,7 @@ async def roast(file: UploadFile = File(...), level: str = Form("Mild")):
                 ]
             }
         ],
-        "generationConfig": {"responseMimeType": "application/json", "temperature": 1.0},
+        "generationConfig": {"temperature": 1.0},
     }
     async with httpx.AsyncClient(timeout=60) as client:
         r = await client.post(
@@ -98,8 +98,10 @@ async def roast(file: UploadFile = File(...), level: str = Form("Mild")):
         raise HTTPException(502, f"Gemini error: {r.text[:300]}")
 
     try:
-        text = r.json()["candidates"][0]["content"]["parts"][0]["text"]
-        roasts = json.loads(text)["roasts"]
+        raw = r.json()["candidates"][0]["content"]["parts"][0]["text"]
+        # strip markdown code fences if model wraps JSON in ```json ... ```
+        raw = raw.strip().lstrip("```json").lstrip("```").rstrip("```").strip()
+        roasts = json.loads(raw)["roasts"]
         roast = next((x for x in roasts if x["level"] == level), roasts[0])
     except (KeyError, IndexError, json.JSONDecodeError):
         raise HTTPException(502, "Could not read the roast from the model. Try again.")
@@ -133,9 +135,10 @@ async def speak(req: SpeakRequest):
         raise HTTPException(502, f"TTS error: {r.text[:300]}")
 
     try:
-        pcm = base64.b64decode(
-            r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]["data"]
-        )
+        part = r.json()["candidates"][0]["content"]["parts"][0]
+        pcm = base64.b64decode(part.get("inlineData", part.get("inline_data", {})).get("data", ""))
+        if not pcm:
+            raise KeyError
     except (KeyError, IndexError):
         raise HTTPException(502, "No audio came back.")
 
@@ -149,9 +152,9 @@ async def speak(req: SpeakRequest):
     return Response(buf.getvalue(), media_type="audio/wav")
 
 
-app.mount("/static", StaticFiles(directory="static"), name="static")
-
-
 @app.get("/")
 def index():
     return FileResponse("static/index.html")
+
+
+app.mount("/static", StaticFiles(directory="static"), name="static")
